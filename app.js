@@ -1,6 +1,6 @@
 'use strict';
 const $=s=>document.querySelector(s), form=$('#request'),fields=form.elements, hero=$('.hero'), photo=$('#cover'), menu=$('#menu');
-const frames=['front.webp','seat.webp','rear.webp'],responsive=photo.srcset;
+const frames=['craft.webp','lamborghini.webp','chrome.webp'],responsive=photo.srcset;
 let index=0;
 function slide(step){
  index=(index+step+frames.length)%frames.length;
@@ -8,6 +8,7 @@ function slide(step){
  photo.srcset=index?'':responsive;photo.src=frames[index];
  if(mobile&&index)mobile.media='not all';
  hero.classList.toggle('alternate',index!==0);
+ photo.alt=['Machine polishing a black convertible at RPM','Silver Lamborghini under palm trees','Classic chrome and tail lights by the water'][index];
  $('#num').textContent='0'+(index+1);
  $('.track i').style.transform='translateX('+index*100+'%)';
 }
@@ -36,3 +37,19 @@ form.onsubmit=e=>{
  const summary=['Quote request preview',data.service+' · '+data.vehicle,data.town+(data.area==='Check boundary'?' · Check availability':''),data.customer+' · '+data.phone,data.notes,'Nothing sent. No appointment booked.'];
  $('#result').textContent=summary.filter(Boolean).join('\n');$('#result').focus();
 };
+const shots=Array.from(document.querySelectorAll('.shot')), viewer=$('#viewer');
+let active=0, startX;
+function displayPhoto(n){
+ active=(n+shots.length)%shots.length;
+ const img=shots[active].querySelector('img');
+ $('#large').src=img.src;$('#large').alt=img.alt;
+ $('#caption').textContent=(active+1)+' / '+shots.length+' · '+(shots[active].querySelector('span')?.firstChild.textContent.trim()||'Interior detailing');
+}
+shots.forEach((b,i)=>b.onclick=()=>{displayPhoto(i);viewer.showModal()});
+$('#dismiss').onclick=()=>viewer.close();
+$('#forward').onclick=()=>displayPhoto(active+1);
+$('#backward').onclick=()=>displayPhoto(active-1);
+viewer.onclick=e=>{if(e.target===viewer)viewer.close()};
+viewer.onkeydown=e=>{if(e.key==='ArrowRight')displayPhoto(active+1);if(e.key==='ArrowLeft')displayPhoto(active-1)};
+viewer.ontouchstart=e=>startX=e.touches[0].clientX;
+viewer.ontouchend=e=>{let dx=e.changedTouches[0].clientX-startX;if(Math.abs(dx)>55)displayPhoto(active-Math.sign(dx))};
