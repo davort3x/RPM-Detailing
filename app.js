@@ -9,10 +9,9 @@ function slide(step){
  if(mobile&&index)mobile.media='not all';
  hero.classList.toggle('alternate',index!==0);
  photo.alt=['Machine polishing a black convertible at RPM','Silver Lamborghini under palm trees','Classic chrome and tail lights by the water'][index];
- $('#num').textContent='0'+(index+1);
- $('.track i').style.transform='translateX('+index*100+'%)';
+ for(let i=0;i<frames.length;i++)$('#frame'+i).setAttribute('aria-pressed',String(i===index));
 }
-$('#next').onclick=()=>slide(1);$('#prev').onclick=()=>slide(-1);
+frames.forEach((_,i)=>$('#frame'+i).onclick=()=>slide(i-index));
 function toggle(open){$('#links').classList.toggle('open',open);menu.setAttribute('aria-expanded',String(open))}
 menu.onclick=()=>toggle(menu.getAttribute('aria-expanded')!=='true');
 document.addEventListener('click',e=>{if(!menu.contains(e.target))toggle(false)});
