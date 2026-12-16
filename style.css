@@ -171,3 +171,11 @@ header .tel svg{width:21px;height:21px}
 #chips button:hover{border-color:var(--orange)}
 #pickError{color:#ffa574;margin-top:8px}
 @media(max-width:560px){#request{grid-template-columns:minmax(0,1fr)}}
+.options h4{width:auto;padding-top:14px}
+.options h4:first-child{padding-top:0;border-top:0}
+#packages .short-price{display:none}
+@media(max-width:600px){
+ #packages .long-price{display:none}
+ #packages .short-price{display:block}
+ #packages>p{font-size:clamp(15px,4vw,17px)}
+}
