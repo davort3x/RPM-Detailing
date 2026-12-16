@@ -9,16 +9,43 @@ function slide(step){
  if(mobile&&index)mobile.media='not all';
  hero.classList.toggle('alternate',index!==0);
  photo.alt=['Machine polishing a black convertible at RPM','Silver Lamborghini under palm trees','Classic chrome and tail lights by the water'][index];
- for(let i=0;i<frames.length;i++)$('#frame'+i).setAttribute('aria-pressed',String(i===index));
+ $('#num').textContent='0'+(index+1);
+ $('.track i').style.transform='translateX('+index*100+'%)';
 }
-frames.forEach((_,i)=>$('#frame'+i).onclick=()=>slide(i-index));
+$('#next').onclick=()=>slide(1);$('#prev').onclick=()=>slide(-1);
 function toggle(open){$('#links').classList.toggle('open',open);menu.setAttribute('aria-expanded',String(open))}
 menu.onclick=()=>toggle(menu.getAttribute('aria-expanded')!=='true');
 document.addEventListener('click',e=>{if(!menu.contains(e.target))toggle(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){toggle(false);menu.focus()}});
 new IntersectionObserver(([entry])=>$('.dock').classList.toggle('show',!entry.isIntersecting)).observe(hero);
 const clear=()=>$('#result').textContent='';
-document.querySelectorAll('[data-service]').forEach(link=>link.onclick=()=>{fields.service.value=link.dataset.service;clear()});
+const picker=$('#picker'),choices=[...document.querySelectorAll('#picker input')],chips=$('#chips');
+const chosen=()=>choices.filter(c=>c.checked);
+function refresh(){
+ const list=chosen();
+ $('#picked').textContent=list.length?list.length+' selected':'Choose one or more';
+ chips.replaceChildren();
+ for(const c of list){
+  const button=document.createElement('button');
+  button.type='button';button.textContent=c.value+'  ×';
+  button.setAttribute('aria-label','Remove '+c.value);
+  button.onclick=()=>{c.checked=false;refresh();$('#picked').focus()};
+  chips.append(button);
+ }
+ $('#pickError').hidden=true;clear();
+}
+function selectService(c){
+ if(c.checked&&c.dataset.package)choices.forEach(other=>{if(other!==c&&other.dataset.package)other.checked=false});
+ refresh();
+}
+choices.forEach(c=>c.onchange=()=>selectService(c));
+document.querySelectorAll('[data-service]').forEach(link=>link.onclick=()=>{
+ const c=choices.find(i=>i.value===link.dataset.service);
+ c.checked=true;selectService(c);picker.open=false;
+});
+$('#done').onclick=()=>{picker.open=false;$('#picked').focus()};
+picker.onkeydown=e=>{if(e.key==='Escape')$('#done').click()};
+refresh();
 function area(){
  let away=['Check boundary','Other stop on US 1'].includes(fields.area.value);
  fields.town.readOnly=!away;fields.town.value=away?'':fields.area.value;
@@ -29,11 +56,13 @@ document.querySelectorAll('[data-area]').forEach(link=>link.onclick=()=>{fields.
 form.oninput=()=>{clear();fields.phone.setCustomValidity('')};
 form.onsubmit=e=>{
  e.preventDefault();
+ const services=chosen().map(c=>c.value);
+ if(!services.length){$('#pickError').hidden=false;picker.open=true;$('#picked').focus();return}
  const data=Object.fromEntries(new FormData(form));
  if(!/^[+() .0-9-]+$/.test(data.phone)||!/^\d{10,15}$/.test(data.phone.replace(/\D/g,''))){
  fields.phone.setCustomValidity('Enter a phone number with 10 to 15 digits.');fields.phone.reportValidity();return;
  }
- const summary=['Quote request preview',data.service+' · '+data.vehicle,data.town+(data.area==='Check boundary'?' · Check availability':''),data.customer+' · '+data.phone,data.notes,'Nothing sent. No appointment booked.'];
+ const summary=['Quote request preview',data.vehicle,'Services: '+services.join(' · '),data.town+(data.area==='Check boundary'?' · Check availability':''),data.customer+' · '+data.phone,data.notes,'Nothing sent. No appointment booked.'];
  $('#result').textContent=summary.filter(Boolean).join('\n');$('#result').focus();
 };
 const shots=Array.from(document.querySelectorAll('.shot')), viewer=$('#viewer');
