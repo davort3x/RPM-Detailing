@@ -60,3 +60,41 @@ html:has(#viewer[open]){overflow:hidden}
 #viewer button:hover{color:var(--orange)}
 #dismiss{position:absolute;top:10px;right:10px}
 @media(max-width:700px){.real{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px}.shot span{font-size:14px;gap:4px}.real .shot{align-self:start}.real .shot img{margin-bottom:10px}#gallery .shot{height:110vw}.compare>div:last-child{gap:12px}}
+@font-face{font-family:Anton;src:url("anton.woff") format("woff");font-weight:400;font-display:swap;unicode-range:U+0020-007E}
+h1,h2,.shot span,nav,.motto{font-family:Anton,"Arial Narrow",sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.025em}
+h1,h2{line-height:1.04;letter-spacing:.006em;transform:skewX(-5deg);transform-origin:left bottom}
+h1{font-size:clamp(72px,7.9vw,138px);margin:24px 0}
+h2{font-size:clamp(46px,4.7vw,80px)}
+h3{letter-spacing:-.032em}
+.shot span{font-size:clamp(19px,1.7vw,28px);line-height:1.24}
+.shot{cursor:zoom-in}
+.shot img{transition:filter .25s}
+.shot:hover img{filter:brightness(1.09)}
+.logo{width:auto;display:flex;align-items:center;gap:14px;color:#fff}
+.wordmark{display:grid;gap:6px;justify-items:center;width:120px;font-size:9px}
+.motto{display:grid;gap:2px;line-height:1.05;font-size:14px;letter-spacing:.05em;padding-left:13px;border-left:1px solid #ffffff50}
+.motto b{font-weight:400}
+nav{font-size:clamp(17px,1.4vw,21px);line-height:1.2;gap:clamp(16px,1.65vw,32px);letter-spacing:.035em}
+header{gap:1.4vw;background:linear-gradient(#060709dc,#06070938)}
+header .btn{font-size:15px}
+#area{padding-block:clamp(46px,5vw,84px)}
+@media(max-width:1210px){header .tel{display:none}}
+@media(min-width:851px) and (max-width:980px){
+nav{gap:1.35vw;font-size:16px}
+header .btn{gap:6px;padding:0 12px;font-size:14px}
+header .btn svg{display:none}
+}
+@media(min-width:701px) and (max-width:980px){header{padding-inline:3vw}.wordmark{width:98px;font-size:7.4px}.motto{font-size:12px;padding-left:9px}.logo{gap:9px}}
+@media(max-width:850px){nav{font-size:22px;max-height:calc(100dvh - 74px);overflow:auto}nav a{padding:12px 0}}
+@media(max-width:700px){
+h1{font-size:clamp(48px,14vw,76px);margin:16px 0 14px}
+h2{font-size:clamp(40px,10.5vw,58px)}
+.shot span{font-size:clamp(16px,4vw,21px)}
+.wordmark{width:94px;font-size:7px;gap:4px}
+.motto{font-size:11px;padding-left:8px;gap:1px}
+.logo{gap:8px}
+header{padding-inline:4vw;gap:6px}
+header .btn{font-size:13px;padding:0 10px;gap:6px}
+nav{padding-bottom:85px}
+}
+@media(max-width:375px){.wordmark{width:78px;font-size:6px}.logo{gap:5px}.motto{font-size:10px;padding-left:5px}header .btn{font-size:12px;padding:0 8px}#menu{width:31px}}
