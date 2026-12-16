@@ -118,3 +118,13 @@ header .tel svg{width:21px;height:21px}
 @media(max-width:700px){header .btn{display:none}header .tel{font-size:clamp(17px,5vw,23px);gap:5px}#viewer #forward,#viewer #backward{min-width:58px;font-size:13px}#caption{font-size:12px}}
 @media(max-width:410px){header .tel svg{display:none}}
 @media(max-width:350px){header .tel{font-size:15px;letter-spacing:0}}
+
+.real .shot span,.compare .shot span,#services article h3,#caption{display:block;width:100%;text-align:center}
+#caption{flex:1;min-width:0}
+#services article{text-align:center;align-items:center}
+#services article p{max-width:38ch;text-wrap:pretty}
+#services article .line{justify-content:center}
+.hero .copy p{max-width:22em;text-align:left;line-height:1.43}
+.hero .copy p span{display:block;text-wrap:balance}
+@media(min-width:701px) and (max-width:900px){.hero .copy p{max-width:18em;font-size:16px}}
+@media(max-width:700px){.hero .copy p{max-width:min(22em,87vw);font-size:clamp(15px,3.8vw,17px)}}
